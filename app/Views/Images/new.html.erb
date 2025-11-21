@@ -1,0 +1,15 @@
+<h1>Upload Image</h1>
+
+<%= form_with model: @image, local: true, html: { multipart: true } do |f| %>
+  <div>
+    <%= f.label :name %><br>
+    <%= f.text_field :name, id: 'image_name' %>
+  </div>
+  <div>
+    <%= f.label :file %><br>
+    <%= f.file_field :file %>
+  </div>
+  <div>
+    <%= f.submit 'Upload' %>
+  </div>
+<% end %>

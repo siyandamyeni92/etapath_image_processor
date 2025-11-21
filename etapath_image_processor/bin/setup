@@ -1,0 +1,17 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require "fileutils"
+
+APP_ROOT = File.expand_path("..", __dir__)
+
+FileUtils.chdir(APP_ROOT) do
+  puts "== Installing dependencies =="
+  system("bundle install")
+
+  puts "== Setting up database =="
+  system("bin/rails db:create")
+  system("bin/rails db:migrate")
+
+  puts "== App setup complete =="
+end

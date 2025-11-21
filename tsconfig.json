@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",                   // Modern JS output
+    "module": "NodeNext",                  
+    "moduleResolution": "NodeNext",
+    "esModuleInterop": true,               // Allow default imports from CommonJS
+    "forceConsistentCasingInFileNames": true,
+    "strict": true,                        // Enable strict type checking
+    "skipLibCheck": true,                  // Skip type checks for node_modules
+    "resolveJsonModule": true,             // Import JSON files if needed
+    "allowJs": true,                       // Allow JavaScript files
+    "outDir": "dist",                      // Output folder (optional)
+    "rootDir": ".",                        // Project root
+    "types": ["node", "playwright"],       // Include Playwright types
+    "noEmit": true                          // Don't generate JS files (Playwright handles execution)
+  },
+  "include": [
+    "playwright/tests/**/*.ts"             // Include all Playwright test files
+  ],
+  "exclude": [
+    "node_modules",
+    "dist"
+  ]
+}

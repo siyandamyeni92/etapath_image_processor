@@ -1,0 +1,20 @@
+<h1>Images</h1>
+<%= link_to 'Upload new image', new_image_path %>
+
+<table>
+  <thead>
+    <tr><th>Name</th><th>Status</th><th>Actions</th></tr>
+  </thead>
+  <tbody>
+    <% @images.each do |img| %>
+      <tr class="image-item">
+        <td class="name"><%= link_to img.name, image_path(img) %></td>
+        <td class="status"><%= img.status %></td>
+        <td>
+          <%= link_to 'Edit', edit_image_path(img) %> |
+          <%= link_to 'Delete', image_path(img), method: :delete, data: { confirm: 'Are you sure?' } %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
